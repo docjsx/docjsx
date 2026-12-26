@@ -1,0 +1,53 @@
+{
+  "invoiceNumber": "INV-2027-0042",
+  "issuedOn": "January 4, 2027",
+  "dueOn": "February 3, 2027",
+  "currency": "USD",
+  "status": "Open",
+  "from": {
+    "name": "Meridian Cloud, Inc.",
+    "lines": [
+      "500 Howard Street, Suite 300",
+      "San Francisco, CA 94105",
+      "billing@meridian.example"
+    ]
+  },
+  "billTo": {
+    "name": "Northstar Labs, Inc.",
+    "lines": [
+      "Attn: Accounts Payable",
+      "2200 Westlake Ave, Floor 6",
+      "Seattle, WA 98121"
+    ]
+  },
+  "items": [
+    {
+      "description": "Team plan — January 2027",
+      "quantity": 1,
+      "unitPrice": 480
+    },
+    {
+      "description": "Managed Postgres, db.standard-4",
+      "quantity": 2,
+      "unitPrice": 186
+    },
+    {
+      "description": "Object storage (TB-month)",
+      "quantity": 4,
+      "unitPrice": 23
+    },
+    {
+      "description": "Egress bandwidth (100 GB blocks)",
+      "quantity": 12,
+      "unitPrice": 9
+    },
+    {
+      "description": "Business support",
+      "quantity": 1,
+      "unitPrice": 250
+    }
+  ],
+  "taxRate": 0.1035,
+  "amountPaid": 0,
+  "notes": "Payment is due within 30 days by ACH or wire. Remittance details are in your billing portal at meridian.example/billing — please reference the invoice number."
+}

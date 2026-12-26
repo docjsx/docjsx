@@ -1,0 +1,17 @@
+{
+  "name": "templates",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "repository": "https://github.com/docjsx/templates",
+  "homepage": "https://docjsx.dev",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
