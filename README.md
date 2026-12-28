@@ -5,8 +5,6 @@ Cloudflare Workers. The ESM client uses standard fetch and has no runtime depend
 
 ## Install
 
-This package is awaiting its first npm release. After publication, use either command.
-
 ```sh
 npm install @docjsx/sdk
 ```
