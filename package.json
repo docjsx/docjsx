@@ -5,7 +5,10 @@
   "license": "MIT",
   "author": "DocJSX",
   "homepage": "https://docjsx.dev/docs",
-  "repository": "https://github.com/docjsx/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/docjsx/mcp.git"
+  },
   "bugs": "https://github.com/docjsx/mcp/issues",
   "publishConfig": {
     "access": "public"
@@ -19,7 +22,7 @@
     "README.md"
   ],
   "bin": {
-    "docjsx-mcp": "./dist/cli.js"
+    "docjsx-mcp": "dist/cli.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
