@@ -5,7 +5,10 @@
   "license": "MIT",
   "author": "DocJSX",
   "homepage": "https://docjsx.dev/docs",
-  "repository": "https://github.com/docjsx/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/docjsx/sdk.git"
+  },
   "bugs": "https://github.com/docjsx/sdk/issues",
   "publishConfig": {
     "access": "public"
