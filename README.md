@@ -3,7 +3,7 @@
 A local stdio MCP server for [DocJSX](https://docjsx.dev). It bundles the DocJSX client.
 Install Node.js with npx and get a key from the [dashboard](https://docjsx.dev/dashboard).
 
-The configurations below work after the first npm release. Replace `YOUR_API_KEY`
+Replace `YOUR_API_KEY`
 locally and keep it out of version control. To use a different API host, set
 `DOCJSX_API_URL` in the same `env` object. The default is `https://docjsx.dev`.
 
