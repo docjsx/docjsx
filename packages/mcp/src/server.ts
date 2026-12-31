@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -54,7 +55,8 @@ export function createServer(env: NodeJS.ProcessEnv, request: typeof fetch = fet
   const apiKey = env.DOCJSX_API_KEY?.trim();
   if (!apiKey) throw new Error('Set DOCJSX_API_KEY using a key from https://docjsx.dev/dashboard.');
   const docjsx = new DocJSX({ apiKey, baseUrl: env.DOCJSX_API_URL || undefined, fetch: request });
-  const server = new McpServer({ name: 'docjsx', version: '0.1.1' });
+  const { version } = createRequire(import.meta.url)('../package.json');
+  const server = new McpServer({ name: 'docjsx', version });
   server.registerTool(
     'list_templates',
     {

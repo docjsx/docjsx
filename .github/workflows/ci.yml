@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - run: node --test scripts/release.test.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
