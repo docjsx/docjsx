@@ -56,8 +56,8 @@ Add `format` (`"Letter"` or `"A4"`), `margin` (`{ top, right, bottom, left }` as
 ## Quickstart
 
 ```sh
-git clone https://github.com/docjsx/templates.git
-cd templates
+git clone https://github.com/docjsx/docjsx.git
+cd docjsx/templates
 ```
 
 ### curl: built-in template with your data
@@ -83,7 +83,7 @@ curl -fsS -X POST https://docjsx.dev/api/render \
 
 ### Node.js 22: your own JSX → HTML → PDF
 
-Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the repository root:
+Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the `templates/` workspace:
 
 ```jsx
 import { readFile, writeFile } from 'node:fs/promises';
@@ -111,8 +111,8 @@ await writeFile('report.pdf', new Uint8Array(await response.arrayBuffer()));
 Install the dependencies, bundle the script with esbuild and run it:
 
 ```sh
-bun install
-bunx esbuild render.jsx --bundle --platform=node --packages=external --format=esm --jsx=automatic --outfile=render.mjs
+pnpm install
+pnpm exec esbuild render.jsx --bundle --platform=node --packages=external --format=esm --jsx=automatic --outfile=render.mjs
 node render.mjs
 ```
 
@@ -135,7 +135,7 @@ You can also edit and compile JSX in the browser at [docjsx.dev](https://docjsx.
 - **Pagination.** Use `break-inside-avoid` on rows, totals and figures, and `break-after-avoid` on headings. Table headers repeat automatically when a table spans pages.
 - **Backgrounds on purpose.** `printBackground` defaults to `true`. Add `[print-color-adjust:exact]` when fills must survive other print pipelines.
 
-Run `bun install && bun run test` with Bun 1.4.5 to check your changes. The tests render every template offline, with its sample data and with `{}`, and never call the public API.
+Run `pnpm install && pnpm test` with pnpm 10 to check your changes. The tests render every template offline, with its sample data and with `{}`, and never call the public API.
 
 ## License
 

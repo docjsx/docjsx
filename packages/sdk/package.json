@@ -7,9 +7,10 @@
   "homepage": "https://docjsx.dev/docs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/docjsx/sdk.git"
+    "url": "git+https://github.com/docjsx/docjsx.git",
+    "directory": "packages/sdk"
   },
-  "bugs": "https://github.com/docjsx/sdk/issues",
+  "bugs": "https://github.com/docjsx/docjsx/issues",
   "publishConfig": {
     "access": "public"
   },
@@ -33,12 +34,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
     "test": "node --import tsx --test test/*.test.ts",
-    "prepack": "bun run build"
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
     "tsx": "4.23.16",
     "typescript": "5.9.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }
