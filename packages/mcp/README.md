@@ -8,7 +8,7 @@ Create a PDF from a conversation in Cursor, Claude Desktop or Claude Code. The s
 
 ## Connect your client
 
-Install Node.js 18+ with `npx`. Merge the `docjsx` entry below into your client's `mcpServers` object.
+Install Bun. Merge the `docjsx` entry below into your client's `mcpServers` object.
 
 | Client | Configuration |
 | --- | --- |
@@ -23,13 +23,15 @@ To change the host, add `DOCJSX_API_URL` to `env` (default `https://docjsx.dev`)
 {
   "mcpServers": {
     "docjsx": {
-      "command": "npx",
-      "args": ["-y", "@docjsx/mcp"],
+      "command": "bunx",
+      "args": ["--bun", "@docjsx/mcp"],
       "env": { "DOCJSX_API_KEY": "YOUR_API_KEY" }
     }
   }
 }
 ```
+
+With Node.js 18+, use `"command": "npx"` and `"args": ["-y", "@docjsx/mcp"]`.
 
 ## Try a prompt
 

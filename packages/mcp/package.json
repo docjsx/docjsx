@@ -30,15 +30,14 @@
     "zod": "4.6.7"
   },
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --target=node18 --format=esm --packages=external --outfile=dist/cli.js",
-    "typecheck": "tsc --noEmit",
-    "lint": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
-    "test": "node --import tsx --test test/*.test.ts",
-    "prepack": "npm run build"
+    "build": "bun --bun esbuild src/cli.ts --bundle --platform=node --target=node18 --format=esm --packages=external --outfile=dist/cli.js",
+    "typecheck": "bun --bun tsc --noEmit",
+    "lint": "bun --bun prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "bun test",
+    "prepack": "bun run build"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "tsx": "4.23.16",
     "typescript": "5.9.3",
     "esbuild": "0.28.2"
   }

@@ -23,18 +23,18 @@ curl -fsS https://docjsx.dev/api/render \
 | [MCP server](packages/mcp/README.md) | Save a report from Cursor, Claude Desktop or Claude Code. |
 | [React templates](templates/README.md) | Edit the layout, swap in JSON data and print your own design. |
 
-## Render an invoice in Node.js
+## Render an invoice with Bun or Node.js
 
 ```sh
-npm install @docjsx/sdk
+bun add @docjsx/sdk
 ```
 
-Use Node.js 18 or later. Get a key in the [dashboard](https://docjsx.dev/dashboard)
+With Node.js 18 or later, use `npm install @docjsx/sdk`. Get a key in the [dashboard](https://docjsx.dev/dashboard)
 and set `DOCJSX_API_KEY` in the environment of your server or local process.
 Keep the key out of source control and browser code. Rendering sends the document
 to the configured API. See the [API reference](https://docjsx.dev/docs) for usage limits and options.
 
-Save this example as `invoice.mjs`. Run `node invoice.mjs`
+Save this example as `invoice.mjs`. Run `bun invoice.mjs` or `node invoice.mjs`
 in a directory where you can write `invoice.pdf`.
 
 ```js
@@ -64,25 +64,26 @@ Open a page to inspect the output at full size. The [template gallery](templates
 
 ## Develop locally
 
-Use Node.js 22 and pnpm 10.34.11. From the repository root, run
+Use Bun 1.4.5. From the repository root, run
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
+bun install --frozen-lockfile
+bun run typecheck
+bun run lint
+bun run test
+bun run build
+bun scripts/check-packages.mjs
 ```
 
-Tests run offline with no API key. To run one suite, use `pnpm --filter @docjsx/sdk test`,
-`pnpm --filter @docjsx/mcp test` or `pnpm --filter templates test`.
-Inspect a package with `npm pack --dry-run` inside its directory.
+Tests run offline with no API key. To run one suite, use `bun test packages/sdk`,
+`bun test packages/mcp` or `bun test templates`.
+Inspect a package with `bun pm pack --dry-run` inside its directory.
 
 ## Contribute
 
 [Open an issue](https://github.com/docjsx/docjsx/issues) with a minimal example,
 using synthetic data and removing credentials. Include regression tests with fixes.
-For a user-facing package change, run `pnpm changeset`, select the affected packages
+For a user-facing package change, run `bun --bun changeset`, select the affected packages
 and describe the change. The SDK and MCP server are versioned independently.
 Templates and the workspace root are private to the package manager.
 
