@@ -68,10 +68,8 @@ For a user-facing package change, run `pnpm changeset`, select the affected pack
 and describe the change. The SDK and MCP server are versioned independently.
 Templates and the workspace root are private to the package manager.
 
-Maintainers can review pending changes with `pnpm changeset status` and prepare
-versions and changelogs with `pnpm version-packages`. Check the MCP server's reported
-version when updating it. CI only builds, tests and inspects packages. Publishing
-is a separate maintainer operation.
+See the [release guide](RELEASING.md) for versioning, npm trusted publishers
+and the package tags that trigger publication.
 
 ## History and license
 

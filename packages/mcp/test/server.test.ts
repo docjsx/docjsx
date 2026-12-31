@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,6 +24,14 @@ async function connect(t: TestContext, request: typeof fetch) {
   });
   return client;
 }
+
+test('reports the package version during initialization', async (t) => {
+  const client = await connect(t, async () => assert.fail('unexpected fetch'));
+  assert.equal(
+    client.getServerVersion()?.version,
+    createRequire(import.meta.url)('../package.json').version,
+  );
+});
 
 test('lists exactly two tools and three built-ins without fetching', async (t) => {
   const client = await connect(t, async () => assert.fail('unexpected fetch'));
