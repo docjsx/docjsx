@@ -1,26 +1,23 @@
+![DocJSX TypeScript SDK with a payment receipt](https://raw.githubusercontent.com/docjsx/docjsx/617a5ad04b355ed618f165ad6222ba9e0cb0ae8b/.github/sdk.png)
+
 # @docjsx/sdk
 
-Render PDFs with [DocJSX](https://docjsx.dev) from Node 18+, Bun, Deno, Next.js Edge or
-Cloudflare Workers. The ESM client uses standard fetch and has no runtime dependencies.
+Render a PDF in one `fetch` request from Node.js 18+, Bun, Deno, Next.js Edge or Cloudflare Workers. The ESM client has no runtime dependencies.
 
-## Install
+[API reference](https://docjsx.dev/docs) · [Get a key](https://docjsx.dev/dashboard) · [Source](https://github.com/docjsx/docjsx/tree/main/packages/sdk)
+
+## Save your first PDF
 
 ```sh
 npm install @docjsx/sdk
 ```
 
-```sh
-bun add @docjsx/sdk
-```
+Or run `bun add @docjsx/sdk`. Set `DOCJSX_API_KEY` in your server environment.
+Keep it out of browser code and version control. Rendering sends the document to DocJSX.
 
-Get a key from the [dashboard](https://docjsx.dev/dashboard) and set `DOCJSX_API_KEY`
-in your server environment. In a worker, pass the secret explicitly with
-`new DocJSX({ apiKey: env.DOCJSX_API_KEY })`. You can also pass a key string or supply
-`baseUrl` (default `https://docjsx.dev`) and a custom `fetch` in the options object.
+Save this as `hello.mjs` and run `node hello.mjs` to write an A4 page in the current directory.
 
-## HTML
-
-```ts
+```js
 import { DocJSX } from '@docjsx/sdk';
 import { writeFile } from 'node:fs/promises';
 
@@ -33,9 +30,9 @@ await writeFile('hello.pdf', pdf);
 console.log(contentType, rateLimit.remaining);
 ```
 
-## Markdown
+## Get bytes from Markdown
 
-```ts
+```js
 import { DocJSX } from '@docjsx/sdk';
 
 const client = new DocJSX();
@@ -43,9 +40,9 @@ const pdf = await client.renderToBuffer({ markdown: '# Results\n\nRevenue grew 1
 console.log(pdf.byteLength);
 ```
 
-## Template and JSON props
+## Fill a receipt with JSON
 
-```ts
+```js
 import { DocJSX } from '@docjsx/sdk';
 
 const client = new DocJSX();
@@ -59,16 +56,32 @@ const { pdf } = await client.render({
 console.log(pdf.byteLength);
 ```
 
-Built-ins are `saas-invoice`, `markdown-report` and `tailwind-receipt`. Omitted props
-default to `{}`. Choose one source per request. The client sends print options as
-top-level fields in `POST /api/v1/render`. Options include `format` (Letter by default or A4),
+See the [React templates and example props](https://github.com/docjsx/docjsx/tree/main/templates) for
+`saas-invoice`, `markdown-report` and `tailwind-receipt`. Omitted props default to `{}`.
+
+## Configure the client
+
+In a worker, use `new DocJSX({ apiKey: env.DOCJSX_API_KEY })`. The constructor also accepts a key string.
+The options object supports a custom `fetch` and `baseUrl` (default `https://docjsx.dev`).
+
+Choose one source per request. Pass print settings under `options`. The client sends them
+as top-level fields in `POST /api/v1/render`. Use `format` (Letter by default or A4),
 `landscape`, `printBackground`, `title`, `margin` or `margins`, and `customCss`.
 
-Both methods return PDF bytes as a Uint8Array. With `render`, the bytes are in `pdf`
-and the optional rate limit fields are numeric `limit` and `remaining` plus `reset`
-as a Unix seconds string.
+## Read the response
 
-Catch `DocJSXError` for status, code and details. Subclasses include `ValidationError`
-(400), `AuthenticationError` (401 or missing key), `QuotaExceededError` (402, with
-plan, limit, used, resetAt and upgradeUrl) and `RateLimitError` (429). Network errors
-use status 0 and code `NETWORK_ERROR`.
+`renderToBuffer` returns a `Uint8Array`. `render` returns the same bytes in `pdf` alongside
+`contentType` and `rateLimit`. The optional rate limit fields are numeric `limit` and
+`remaining` plus `reset` as a Unix seconds string.
+
+## Handle failures
+
+Catch `DocJSXError` for `status`, `code` and `details`.
+
+| Status | Error | What to check |
+| --- | --- | --- |
+| 400 | `ValidationError` | Source and print settings |
+| 401 | `AuthenticationError` | Missing or invalid key, including at construction |
+| 402 | `QuotaExceededError` | `plan`, `limit`, `used`, `resetAt` and `upgradeUrl` |
+| 429 | `RateLimitError` | Request frequency |
+| 0 | `DocJSXError` with `NETWORK_ERROR` | Connectivity to the API |
