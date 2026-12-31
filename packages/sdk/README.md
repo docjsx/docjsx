@@ -9,13 +9,13 @@ Render a PDF in one `fetch` request from Node.js 18+, Bun, Deno, Next.js Edge or
 ## Save your first PDF
 
 ```sh
-npm install @docjsx/sdk
+bun add @docjsx/sdk
 ```
 
-Or run `bun add @docjsx/sdk`. Set `DOCJSX_API_KEY` in your server environment.
+Or run `npm install @docjsx/sdk` with Node.js 18+. Set `DOCJSX_API_KEY` in your server environment.
 Keep it out of browser code and version control. Rendering sends the document to DocJSX.
 
-Save this as `hello.mjs` and run `node hello.mjs` to write an A4 page in the current directory.
+Save this as `hello.mjs` and run `bun hello.mjs` or `node hello.mjs` to write an A4 page in the current directory.
 
 ```js
 import { DocJSX } from '@docjsx/sdk';

@@ -1,23 +1,29 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 
+mkdirSync('artifacts', { recursive: true });
 for (const [name, artifacts] of Object.entries({
   sdk: ['dist/index.js', 'dist/index.d.ts'],
   mcp: ['dist/cli.js'],
 })) {
-  const cwd = `packages/${name}`;
-  // The workspace build has already run. Skip lifecycle scripts to keep stdout JSON-only.
-  const [pack] = JSON.parse(
-    execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd }),
-  );
-  assert.equal(pack.name, `@docjsx/${name}`);
+  // Inspect the exact tarball the release job will upload, without rebuilding it.
+  const archive = resolve('artifacts', `${name}.tgz`);
+  execFileSync('bun', ['pm', 'pack', '--ignore-scripts', '--filename', archive], {
+    cwd: `packages/${name}`,
+  });
+  const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' });
   assert.deepEqual(
-    pack.files.map((file) => file.path).sort(),
-    ['LICENSE', 'README.md', 'package.json', ...artifacts].sort(),
+    files.trimEnd().split('\n').sort(),
+    ['LICENSE', 'README.md', 'package.json', ...artifacts].map((file) => `package/${file}`).sort(),
   );
+  const read = (file) =>
+    execFileSync('tar', ['-xOzf', archive, `package/${file}`], { encoding: 'utf8' });
+  const manifest = JSON.parse(read('package.json'));
+  assert.equal(manifest.name, `@docjsx/${name}`);
   if (name === 'mcp') {
-    assert.match(readFileSync(`${cwd}/dist/cli.js`, 'utf8'), /^#!\/usr\/bin\/env node\n/);
+    assert.match(read('dist/cli.js'), /^#!\/usr\/bin\/env node\n/);
   }
-  console.log(`Verified contents of ${pack.id}`);
+  console.log(`Verified contents of ${manifest.name}@${manifest.version}`);
 }

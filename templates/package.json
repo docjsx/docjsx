@@ -10,7 +10,7 @@
   },
   "homepage": "https://docjsx.dev",
   "scripts": {
-    "test": "node --test"
+    "test": "bun test"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

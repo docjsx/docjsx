@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { build } from 'esbuild';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+const root = fileURLToPath(new URL('../', import.meta.url));
 const templates = {
   'saas-invoice': 'invoiceNumber',
   'markdown-report': 'title',
@@ -14,11 +16,12 @@ const templates = {
 for (const [id, field] of Object.entries(templates)) {
   test(id, async () => {
     const path = `templates/${id}.jsx`;
-    const props = JSON.parse(await readFile(`examples/${id}.props.json`, 'utf8'));
+    const props = JSON.parse(await readFile(`${root}examples/${id}.props.json`, 'utf8'));
     assert.ok(props[field]);
 
     // Leave imports external so the metafile lists them without loading them.
     const { metafile, outputFiles } = await build({
+      absWorkingDir: root,
       entryPoints: [path],
       bundle: true,
       external: ['*'],
@@ -32,10 +35,14 @@ for (const [id, field] of Object.entries(templates)) {
 
     const module = { exports: {} };
     const load = new Function('module', 'require', 'React', outputFiles[0].text);
-    load(module, (name) => {
-      assert.equal(name, 'react');
-      return React;
-    }, React);
+    load(
+      module,
+      (name) => {
+        assert.equal(name, 'react');
+        return React;
+      },
+      React,
+    );
 
     const Component = module.exports.default;
     assert.equal(typeof Component, 'function');

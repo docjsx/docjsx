@@ -86,7 +86,7 @@ curl -fsS -X POST https://docjsx.dev/api/render \
 
 ### Customize JSX
 
-Use Node.js 22 and pnpm 10.34.11. Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the `templates/` workspace:
+Use Bun 1.4.5. Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the `templates/` workspace:
 
 ```jsx
 import { readFile, writeFile } from 'node:fs/promises';
@@ -111,12 +111,11 @@ if (!response.ok) {
 await writeFile('report.pdf', new Uint8Array(await response.arrayBuffer()));
 ```
 
-Install the dependencies, bundle the script with esbuild and run it:
+From the templates workspace, install dependencies and run the JSX directly.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm exec esbuild render.jsx --bundle --platform=node --packages=external --format=esm --jsx=automatic --outfile=render.mjs
-node render.mjs
+bun install --frozen-lockfile
+bun render.jsx
 ```
 
 You can also edit and compile JSX in the browser at [docjsx.dev](https://docjsx.dev). The playground compiles it in your tab and sends the resulting HTML.
@@ -138,7 +137,7 @@ You can also edit and compile JSX in the browser at [docjsx.dev](https://docjsx.
 - **Pagination.** Use `break-inside-avoid` on rows, totals and figures, and `break-after-avoid` on headings. Table headers repeat automatically when a table spans pages.
 - **Backgrounds on purpose.** `printBackground` defaults to `true`. Add `[print-color-adjust:exact]` when fills must survive other print pipelines.
 
-Run `pnpm install && pnpm test` with pnpm 10 to check your changes. The tests render every template offline, with its sample data and with `{}`, and never call the public API.
+Run `bun install --frozen-lockfile && bun test` from the templates workspace to check your changes. The tests render every template offline, with its sample data and with `{}`, and never call the public API.
 
 ## License
 

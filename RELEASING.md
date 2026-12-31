@@ -34,30 +34,31 @@ authorized release of each package.
 
 ## Release one package at a time
 
-1. Run `pnpm changeset status` on updated main. On a release branch, run
-   `pnpm version-packages`, inspect the independent version and changelog
+1. Run `bun --bun changeset status` on updated main. On a release branch, run
+   `bun run version-packages`, inspect the version, changelog and `bun.lock`
    changes, and commit them in a PR. The MCP server reads its package version.
-2. Run the checks in the README plus `node --test scripts/release.test.mjs`
-   and `node scripts/check-packages.mjs`. The latter inspects both packages
-   with `npm pack --dry-run`. Wait for CI and merge the reviewed version PR.
+2. Run the checks in the README. The test suite includes the release guards.
+   The package check uses `bun pm pack` to build and inspect both archives
+   under `artifacts/`. Wait for CI and merge the reviewed version PR.
 3. From a clean checkout, fetch and check out the reviewed commit on main.
-   Check `npm view @docjsx/sdk versions` or `npm view @docjsx/mcp versions`
+   Check `bun info @docjsx/sdk versions` or `bun info @docjsx/mcp versions`
    and confirm the selected version is new and higher than latest.
 4. **Only when authorized to publish**, run the following for one package.
    Set `pkg=mcp` instead for the server. Use stable `X.Y.Z` versions only.
 
    ```sh
    pkg=sdk
-   tag=$(node -p "const p = require('./packages/$pkg/package.json'); p.name + '@' + p.version")
+   tag=$(bun -p "const p = require('./packages/$pkg/package.json'); p.name + '@' + p.version")
    git tag "$tag" HEAD
    git push origin "refs/tags/$tag"
    ```
 
 5. Review **Publish to npm** in Actions. The read-only job checks the tag,
-   runs the workspace checks and packs one tarball. Only the selected
+   checks both Bun tarballs and uploads the selected one. Only the selected
    environment's publish job gets OIDC access. It checks the checksum and
    package identity and publishes without running package scripts on a
    GitHub-hosted runner (Node 24.24.0 with npm 11.21.3).
+   We retain npm CLI in this job because [Bun cannot generate provenance](https://bun.sh/docs/pm/cli/publish).
    Confirm the version and provenance on npm and inspect
-   `npm view "$tag" dist.attestations`. If a run fails, check the registry
+   `bun info "$tag" dist.attestations`. If a run fails, check the registry
    before retrying. Never overwrite a published version.
