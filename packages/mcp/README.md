@@ -1,31 +1,23 @@
+![DocJSX MCP server with a quarterly report](https://raw.githubusercontent.com/docjsx/docjsx/617a5ad04b355ed618f165ad6222ba9e0cb0ae8b/.github/mcp.png)
+
 # @docjsx/mcp
 
-A local stdio MCP server for [DocJSX](https://docjsx.dev). It bundles the DocJSX client.
-Install Node.js with npx and get a key from the [dashboard](https://docjsx.dev/dashboard).
+Create a PDF from a conversation in Cursor, Claude Desktop or Claude Code. The server runs locally over stdio and bundles the DocJSX client. **Rendering sends your document to the configured API.**
 
-Replace `YOUR_API_KEY`
-locally and keep it out of version control. To use a different API host, set
-`DOCJSX_API_URL` in the same `env` object. The default is `https://docjsx.dev`.
+[Get an API key](https://docjsx.dev/dashboard) · [Template previews](https://github.com/docjsx/docjsx/tree/main/templates) · [Source](https://github.com/docjsx/docjsx/tree/main/packages/mcp)
 
-## Cursor
+## Connect your client
 
-Add this to ~/.cursor/mcp.json.
+Install Node.js 18+ with `npx`. Merge the `docjsx` entry below into your client's `mcpServers` object.
 
-```json
-{
-  "mcpServers": {
-    "docjsx": {
-      "command": "npx",
-      "args": ["-y", "@docjsx/mcp"],
-      "env": { "DOCJSX_API_KEY": "YOUR_API_KEY" }
-    }
-  }
-}
-```
+| Client | Configuration |
+| --- | --- |
+| Cursor | Edit `~/.cursor/mcp.json`. |
+| Claude Desktop | Open Settings → Developer → Edit Config. Save `claude_desktop_config.json` and restart the app. |
+| Claude Code | Use `.mcp.json` in the project root and approve the server when prompted. |
 
-## Claude Desktop
-
-Open Settings → Developer → Edit Config and update claude_desktop_config.json. Restart Claude Desktop.
+Replace `YOUR_API_KEY` locally. Keep files containing secrets out of version control.
+To change the host, add `DOCJSX_API_URL` to `env` (default `https://docjsx.dev`).
 
 ```json
 {
@@ -39,23 +31,11 @@ Open Settings → Developer → Edit Config and update claude_desktop_config.jso
 }
 ```
 
-## Claude Code
+## Try a prompt
 
-Add this to .mcp.json in your project root and approve the server when prompted.
+> List the PDF templates. Use the report template to make an A4 PDF with the heading “Results” and the sentence “Revenue grew 12%.” Save it as results.pdf in my Downloads folder.
 
-```json
-{
-  "mcpServers": {
-    "docjsx": {
-      "command": "npx",
-      "args": ["-y", "@docjsx/mcp"],
-      "env": { "DOCJSX_API_KEY": "YOUR_API_KEY" }
-    }
-  }
-}
-```
-
-## Tools
+## Tool arguments
 
 - `list_templates` returns descriptions, sample props and usage hints for
   `saas-invoice`, `markdown-report` and `tailwind-receipt`.
@@ -63,7 +43,7 @@ Add this to .mcp.json in your project root and approve the server when prompted.
   `props`. Optional `format` is `A4` or `Letter` (default). Rendering sends your
   content to the configured API.
 
-Example arguments for `render_pdf` follow.
+For example, on macOS or Linux you can save the report in `/tmp` with this `render_pdf` input.
 
 ```json
 {

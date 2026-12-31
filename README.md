@@ -1,22 +1,40 @@
+![DocJSX — invoice, quarterly report and receipt](.github/docjsx.png)
+
 # DocJSX
 
-Render HTML, Markdown or a React template as a PDF with [DocJSX](https://docjsx.dev).
-This repository contains the TypeScript client, a local MCP server and editable templates.
+Turn HTML, Markdown or a React template into a PDF. DocJSX runs Chromium and returns PDF bytes.
 
-| Project | Start here | Install |
-| --- | --- | --- |
-| [TypeScript SDK](packages/sdk) | [API examples and errors](packages/sdk/README.md) | `npm install @docjsx/sdk` |
-| [MCP server](packages/mcp) | [Cursor, Claude Desktop and other clients](packages/mcp/README.md) | `npx -y @docjsx/mcp` |
-| [React templates](templates) | [Previews](templates/previews) and [sample JSON](templates/examples) | Copy a [JSX component](templates/templates) |
+[Playground](https://docjsx.dev) · [API reference](https://docjsx.dev/docs) · [Get a key](https://docjsx.dev/dashboard)
 
-## Render your first PDF
+## Print a page
 
-Use Node.js 18 or later. Get an API key in the [dashboard](https://docjsx.dev/dashboard)
+Run this in a writable directory to create `report.pdf`. The playground endpoint needs no key and limits requests by IP. Use sample data here and the authenticated API for your app.
+
+```sh
+curl -fsS https://docjsx.dev/api/render \
+  -H 'content-type: application/json' \
+  -d '{"markdown":"# Monthly report\n\nRevenue grew **18%** this month.","format":"A4"}' \
+  --output report.pdf
+```
+
+| Start with | What you can build |
+| --- | --- |
+| [TypeScript SDK](packages/sdk/README.md) | Add a PDF download to a server or edge function. |
+| [MCP server](packages/mcp/README.md) | Save a report from Cursor, Claude Desktop or Claude Code. |
+| [React templates](templates/README.md) | Edit the layout, swap in JSON data and print your own design. |
+
+## Render an invoice in Node.js
+
+```sh
+npm install @docjsx/sdk
+```
+
+Use Node.js 18 or later. Get a key in the [dashboard](https://docjsx.dev/dashboard)
 and set `DOCJSX_API_KEY` in the environment of your server or local process.
 Keep the key out of source control and browser code. Rendering sends the document
 to the configured API. See the [API reference](https://docjsx.dev/docs) for usage limits and options.
 
-Install the SDK and save this example as `invoice.mjs`. Run `node invoice.mjs`
+Save this example as `invoice.mjs`. Run `node invoice.mjs`
 in a directory where you can write `invoice.pdf`.
 
 ```js
@@ -36,13 +54,13 @@ Choose one source per request. For Markdown, pass `{ markdown: '# Report' }`.
 For HTML, pass `{ html: '<h1>Report</h1>' }`. To customize a template, render
 the edited JSX locally and submit its HTML as shown in the [template guide](templates/README.md).
 
-## Connect an MCP client
+## Sample PDFs
 
-Configure a local stdio server with command `npx`, arguments `["-y", "@docjsx/mcp"]`
-and `DOCJSX_API_KEY` in the server environment. Use `list_templates` to inspect
-sample props, then `render_pdf` with a template ID and props. Use a new file path
-for `outputPath` or omit it to receive the PDF inline. The [server guide](packages/mcp)
-includes client configuration and sample tool calls.
+Open a page to inspect the output at full size. The [template gallery](templates/README.md) pairs each preview with its React source and JSON data.
+
+<a href="templates/previews/saas-invoice.png"><img width="32%" src="templates/previews/saas-invoice.png" alt="Subscription invoice with line items and tax"></a>
+<a href="templates/previews/markdown-report.png"><img width="32%" src="templates/previews/markdown-report.png" alt="Platform report with metrics and a Markdown table"></a>
+<a href="templates/previews/tailwind-receipt.png"><img width="32%" src="templates/previews/tailwind-receipt.png" alt="Payment receipt with a tear line"></a>
 
 ## Develop locally
 
@@ -73,9 +91,7 @@ and the package tags that trigger publication.
 
 ## History and license
 
-The original [SDK](https://github.com/docjsx/sdk), [MCP](https://github.com/docjsx/mcp)
-and [template](https://github.com/docjsx/templates) histories are preserved as parents
-of the workspace import. Both packages retain their npm names. The original v0.1.1
+The [workspace import](https://github.com/docjsx/docjsx/commit/e05597c8c138d07dcb07cd3aab0af20463d71846) preserves the original SDK, MCP and template histories. Both packages retain their npm names. The original v0.1.1
 tags are available here as `@docjsx/sdk@0.1.1` and `@docjsx/mcp@0.1.1`.
 
 [MIT](LICENSE) © 2026 DocJSX Contributors.

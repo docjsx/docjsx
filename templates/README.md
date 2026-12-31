@@ -1,45 +1,46 @@
-# React PDF Templates
+# React PDF templates
 
-**Print-grade PDF templates for [DocJSX](https://docjsx.dev), written as plain React and Tailwind CSS.**
+Choose a layout, edit its JSON and print a PDF. To change the design, copy the single-file React component and edit its Tailwind v4 classes.
 
-Three single-file components with realistic sample data, designed to look like they were set by hand: hairline rules, tabular numerals, one accent colour each, and page breaks that behave. Copy one, change the data, and send it to `POST https://docjsx.dev/api/render`.
+[Playground](https://docjsx.dev) · [Render with curl](#quickstart) · [Customize JSX](#customize-jsx) · [TypeScript SDK](../packages/sdk/README.md)
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="templates/saas-invoice.jsx"><img src="previews/saas-invoice.png" alt="SaaS Invoice template preview"></a>
-    </td>
-    <td width="33%" valign="top">
-      <a href="templates/markdown-report.jsx"><img src="previews/markdown-report.png" alt="Markdown Report template preview"></a>
-    </td>
-    <td width="33%" valign="top">
-      <a href="templates/tailwind-receipt.jsx"><img src="previews/tailwind-receipt.png" alt="React + Tailwind Receipt template preview"></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><b>SaaS Invoice</b><br><sub>Letter · ink-blue accent</sub></td>
-    <td align="center"><b>Markdown Report</b><br><sub>A4 · orange accent</sub></td>
-    <td align="center"><b>React + Tailwind Receipt</b><br><sub>Letter · emerald accent</sub></td>
-  </tr>
-</table>
+## Gallery
 
-<sub>Previews are the actual output of the public API, rasterised at 150 DPI with <code>pdftoppm</code>.</sub>
+[Invoice](#subscription-invoice) · [Report](#markdown-report) · [Receipt](#payment-receipt)
 
-## Templates
+Each preview is a page rendered by the public API and rasterized at 150 DPI with `pdftoppm`. Select a page to zoom in. The companies and data are fictional.
 
-| Template | Built-in ID | Page | Margins | Source | Sample data |
-| --- | --- | --- | --- | --- | --- |
-| SaaS Invoice | `saas-invoice` | Letter | `0.6in` | [saas-invoice.jsx](templates/saas-invoice.jsx) | [props](examples/saas-invoice.props.json) |
-| Markdown Report | `markdown-report` | A4 | `0.7in` | [markdown-report.jsx](templates/markdown-report.jsx) | [props](examples/markdown-report.props.json) |
-| React + Tailwind Receipt | `tailwind-receipt` | Letter | `0.8in` | [tailwind-receipt.jsx](templates/tailwind-receipt.jsx) | [props](examples/tailwind-receipt.props.json) |
+### Subscription invoice
 
-- **SaaS Invoice**: line items, tax and balance due, with a large amount-due figure and remittance notes pinned to the foot of the page.
-- **Markdown Report**: a masthead and a metric strip, followed by a body written in Markdown. Headings, lists, tables, quotes and code are typeset in the same system.
-- **React + Tailwind Receipt**: a compact payment receipt that uses print backgrounds deliberately, with a solid ink header, a tinted details panel and a tear line.
+`saas-invoice` · Letter · 0.6in margins
 
-All sample companies (Meridian Cloud, Northstar Labs, Vellum Studio) are fictional and use `.example` domains.
+Itemized charges, tax and balance due, with remittance notes at the foot of the page.
 
-The built-in copies on the server can lag behind this repository. To render exactly what you see here, send the markup as `{ html }` (see the [Node.js quickstart](#nodejs-22-your-own-jsx--html--pdf)).
+[React source](templates/saas-invoice.jsx) · [Sample JSON](examples/saas-invoice.props.json)
+
+<a href="previews/saas-invoice.png"><img width="440" src="previews/saas-invoice.png" alt="Subscription invoice — Itemized charges, tax and balance due, with remittance notes at the foot of the page."></a>
+
+### Markdown report
+
+`markdown-report` · A4 · 0.7in margins
+
+A masthead and key metrics above Markdown headings, lists, tables, quotes and code.
+
+[React source](templates/markdown-report.jsx) · [Sample JSON](examples/markdown-report.props.json)
+
+<a href="previews/markdown-report.png"><img width="440" src="previews/markdown-report.png" alt="Markdown report — A masthead and key metrics above Markdown headings, lists, tables, quotes and code."></a>
+
+### Payment receipt
+
+`tailwind-receipt` · Letter · 0.8in margins
+
+A solid ink header, tinted payment details and a perforated tear line.
+
+[React source](templates/tailwind-receipt.jsx) · [Sample JSON](examples/tailwind-receipt.props.json)
+
+<a href="previews/tailwind-receipt.png"><img width="440" src="previews/tailwind-receipt.png" alt="Payment receipt — A solid ink header, tinted payment details and a perforated tear line."></a>
+
+The built-in copies on the server can lag behind this repository. To render exactly what you see here, send the markup as `{ html }` (see the [Node.js quickstart](#customize-jsx)).
 
 ## How rendering works
 
@@ -51,16 +52,18 @@ The built-in copies on the server can lag behind this repository. To render exac
 | `{ html }` | You have edited or written your own JSX. Render it locally with `renderToStaticMarkup`, then send the markup. Tailwind v4 classes are compiled on the server. |
 | `{ markdown }` | You have plain Markdown and want print typography. |
 
-Add `format` (`"Letter"` or `"A4"`), `margin` (`{ top, right, bottom, left }` as CSS lengths), `landscape` or `title` as needed. DocJSX **never executes user-supplied JSX or JavaScript** on its servers. The page is printed by headless Chromium with JavaScript disabled, and outbound requests are blocked, so inline any images or fonts as `data:` URLs. The public endpoint is free, needs no key and is rate limited per IP. See the [API docs](https://docjsx.dev/docs) for errors and limits.
+Add `format` (`"Letter"` or `"A4"`), `margin` (`{ top, right, bottom, left }` as CSS lengths), `landscape` or `title` as needed. DocJSX **never executes user-supplied JSX or JavaScript** on its servers. The page is printed by headless Chromium with JavaScript disabled, and outbound requests are blocked, so inline any images or fonts as `data:` URLs. This playground endpoint needs no key and limits requests by IP. For an application, use [the authenticated API](https://docjsx.dev/docs) at `/api/v1/render` with a server-side key. See the [API docs](https://docjsx.dev/docs) for errors and limits.
 
 ## Quickstart
+
+Clone the repository and run the following examples from its `templates` directory. Each command writes a local PDF and replaces any file with the same name.
 
 ```sh
 git clone https://github.com/docjsx/docjsx.git
 cd docjsx/templates
 ```
 
-### curl: built-in template with your data
+### Fill an invoice with curl and jq
 
 Edit [`examples/saas-invoice.props.json`](examples/saas-invoice.props.json), then:
 
@@ -72,7 +75,7 @@ jq -n --slurpfile props examples/saas-invoice.props.json \
     -H 'content-type: application/json' --data-binary @- --output invoice.pdf
 ```
 
-### curl: plain Markdown
+### Print Markdown with curl
 
 ```sh
 curl -fsS -X POST https://docjsx.dev/api/render \
@@ -81,9 +84,9 @@ curl -fsS -X POST https://docjsx.dev/api/render \
   --output report.pdf
 ```
 
-### Node.js 22: your own JSX → HTML → PDF
+### Customize JSX
 
-Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the `templates/` workspace:
+Use Node.js 22 and pnpm 10.34.11. Edit any template, for example [markdown-report.jsx](templates/markdown-report.jsx), and save this script as `render.jsx` in the `templates/` workspace:
 
 ```jsx
 import { readFile, writeFile } from 'node:fs/promises';
@@ -111,7 +114,7 @@ await writeFile('report.pdf', new Uint8Array(await response.arrayBuffer()));
 Install the dependencies, bundle the script with esbuild and run it:
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm exec esbuild render.jsx --bundle --platform=node --packages=external --format=esm --jsx=automatic --outfile=render.mjs
 node render.mjs
 ```
