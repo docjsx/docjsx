@@ -1,0 +1,34 @@
+{
+  "merchant": "Vellum Studio",
+  "merchantTagline": "Design documents, typeset properly",
+  "receiptNumber": "RCPT-8F42-0117",
+  "paidOn": "January 17, 2027 · 09:42 UTC",
+  "customerEmail": "ada@northstar.example",
+  "currency": "USD",
+  "method": {
+    "brand": "Visa",
+    "last4": "4242"
+  },
+  "plan": "Vellum Team — monthly",
+  "periodStart": "Jan 17, 2027",
+  "periodEnd": "Feb 17, 2027",
+  "lines": [
+    {
+      "label": "Team plan",
+      "detail": "8 seats × $18.00",
+      "amount": 144
+    },
+    {
+      "label": "Extra storage",
+      "detail": "200 GB × $0.05",
+      "amount": 10
+    },
+    {
+      "label": "Annual loyalty credit",
+      "detail": "THANKYOU10",
+      "amount": -14.4
+    }
+  ],
+  "taxRate": 0.0725,
+  "footer": "Questions about this receipt? Write to billing@vellum.example and include the receipt number above."
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Q4 2026 Platform Report",
+  "subtitle": "Request volume, latency and reliability across the Meridian edge network",
+  "author": "Meridian Cloud · Platform Engineering",
+  "date": "January 4, 2027",
+  "metrics": [
+    {
+      "label": "Requests served",
+      "value": "4.81B",
+      "delta": "+31% QoQ"
+    },
+    {
+      "label": "p95 latency",
+      "value": "182 ms",
+      "delta": "−14% QoQ"
+    },
+    {
+      "label": "Availability",
+      "value": "99.995%",
+      "delta": "SLO 99.99%"
+    }
+  ],
+  "markdown": "## Summary\n\nRequest volume grew **31% quarter over quarter** while p95 latency fell below the\n200 ms objective for the first time. Upstream connection pooling, rolled out in week 3,\naccounts for most of the improvement, and availability held above target in every region.\n\n### Highlights\n\n- Pooled upstream connections cut cold-path latency from 410 ms to 96 ms\n- `tls-resume` is now enabled by default on every edge listener\n- No customer-facing incidents above severity 2 for the second quarter running\n\n| Region | Requests | p95 | Availability |\n| --- | --- | --- | --- |\n| iad — Virginia | 2.06B | 168 ms | 99.997% |\n| fra — Frankfurt | 1.62B | 181 ms | 99.995% |\n| syd — Sydney | 1.13B | 204 ms | 99.991% |\n\n> Sydney remains the outlier. Most of its tail latency comes from a single transit\n> provider, not from our own stack.\n\n### Next quarter\n\n1. Add a second transit provider in syd\n2. Move certificate issuance to the regional control planes\n3. Publish per-region latency on the public status page"
+}
